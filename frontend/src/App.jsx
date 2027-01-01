@@ -20,7 +20,7 @@ export default function App() {
   });
 
   useEffect(() => {
-    setInterval(() => setSeconds(seconds + 1), 1000);
+    setInterval(() => setSeconds(s => s + 1), 1000);
   }, []);
 
   useEffect(() => {
@@ -36,7 +36,7 @@ export default function App() {
     });
     const data = await res.json();
 
-    score[data.result + "s"]++;
+    setScore(prev => ({...prev, [data.result + "s"]: prev[data.result + "s"] + 1}));
     setScore(score);
     setLast(data);
 
@@ -69,7 +69,7 @@ export default function App() {
         value={player}
         onChange={(e) => setPlayer(e.target.value)}
       />
-      <div dangerouslySetInnerHTML={{ __html: "Welcome, " + player }} />
+      <div>Welcome, {player}</div>
 
       <div className="choices">
         {CHOICES.map((c) => (
