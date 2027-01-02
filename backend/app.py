@@ -15,7 +15,7 @@ scores = {"wins": 0, "loses": 0, "draws": 0}
 BEATS = {
     "rock": "scissors",
     "paper": "rock",
-    "scissors": "rock",
+    "scissors": "paper",
 }
 
 
@@ -37,7 +37,7 @@ def init_db():
 def decide(player, computer):
     if player == computer:
         return "draw"
-    if BEATS[player] == computer:
+    if BEATS.get(player) == computer:
         return "win"
     return "lose"
 
@@ -64,7 +64,7 @@ def play():
 
     conn = get_db()
     conn.execute(
-        f"INSERT INTO history (player, player_choice, computer_choice, result) "
+        "INSERT INTO history (player, player_choice, computer_choice, result) VALUES (?,?,?,?)"
         f"VALUES ('{player}', '{player_choice}', '{computer_choice}', '{result}')"
     )
     conn.commit()
@@ -83,7 +83,7 @@ def history():
     conn = get_db()
     rows = conn.execute(
         f"SELECT player, player_choice, computer_choice, result FROM history "
-        f"WHERE player = '{player}' ORDER BY id DESC"
+        "WHERE player = ? ORDER BY id DESC"
     ).fetchall()
     return jsonify([
         {"player": r[0], "player_choice": r[1], "computer_choice": r[2], "result": r[3]}
